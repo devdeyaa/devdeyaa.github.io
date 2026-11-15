@@ -257,6 +257,7 @@ const projectsData = [
     screenshot: "img/masar_4.png",
     screenshots: [
       "img/masar_4.png",
+      "img/masar_1_1.png",
       "img/masar_1.png",
       "img/masar_2.png",
       "img/masar_3.png",
