@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/engine.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
-    <script src="js/projects.js?v=2026-11-16"></script>
+    <script src="js/projects.js?v=2026-12-03"></script>
     <script>mermaid.initialize({ startOnLoad: true, theme: 'dark' });</script>
     <script>
         tailwind.config = {
@@ -798,10 +798,18 @@
             if (data.screenshots && data.screenshots.length) {
                 screenshotsGrid.innerHTML = data.screenshots.map((src, i) => `
                     <img src="${src}" alt="${data.title} screenshot" loading="lazy" data-index="${i}"
-                        class="screenshot-thumb w-full h-28 sm:h-36 object-cover object-top rounded-sm border border-engine-border cursor-pointer hover:border-engine-green transition-colors">
+                        class="screenshot-thumb w-full h-28 sm:h-36 self-start object-cover object-top rounded-sm border border-engine-border cursor-pointer hover:border-engine-green transition-colors">
                 `).join('');
                 screenshotsGrid.querySelectorAll('.screenshot-thumb').forEach(img => {
                     img.addEventListener('click', () => openLightbox(data.screenshots, parseInt(img.dataset.index, 10)));
+                    // Phone shots keep their full height instead of being cropped to the header
+                    const shapeThumb = () => {
+                        if (img.naturalHeight <= img.naturalWidth) return;
+                        img.classList.remove('h-28', 'sm:h-36');
+                        img.classList.add('h-auto', 'aspect-[390/844]');
+                    };
+                    if (img.complete) shapeThumb();
+                    else img.addEventListener('load', shapeThumb);
                 });
                 screenshotsWrap.classList.remove('hidden');
             } else {

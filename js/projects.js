@@ -1,5 +1,117 @@
 const projectsData = [
   {
+    "id": "restaurant-chicken-crepe",
+    "title": "Chicken Crepe: Mobile-First Restaurant Ordering Website",
+    "tag": "PROTOCOL_RESTAURANT_WEB",
+    "status": "LIVE_DEMO",
+    "icon": "fas fa-utensils",
+    "systemName": "Chicken_Crepe_Site",
+    "uptime": "Cloudflare_Edge",
+    "liveUrl": "https://chickencrepe.devdeyaa.com",
+    "liveUrlLabel": "VIEW_LIVE_SITE",
+    "screenshot": "img/rest_chicken_1.jpg",
+    "screenshots": [
+      "img/rest_chicken_1.jpg",
+      "img/rest_chicken_2.jpg",
+      "img/rest_chicken_3.jpg",
+      "img/rest_chicken_4.jpg",
+      "img/rest_chicken_5.jpg",
+      "img/rest_chicken_6.jpg",
+      "img/rest_chicken_7.jpg",
+      "img/rest_chicken_8.jpg",
+      "img/rest_chicken_9.jpg",
+      "img/rest_chicken_10.jpg"
+    ],
+    "features": [
+      "63 Menu Items, Sizes + Extras",
+      "3-Step Order into WhatsApp",
+      "Live Open/Closed Status (Cairo Time)",
+      "Real Kitchen Reels + One-Tap Reorder"
+    ],
+    "description": "An Arabic, mobile-first ordering website for Chicken Crepe in Saft El-Laban, Giza. The visitor picks from the full priced menu, chooses size, extras and notes, and sends the restaurant a ready order on WhatsApp. The yellow and roast-brown look, the photos and the short cooking videos come from the restaurant's own brand and pages.",
+    "challenge": "Almost every visitor arrives on a phone, usually hungry and late at night: delivery runs from 11 AM to 4 AM. A 63-item menu has to stay fast to browse on a small screen, and the order has to reach the kitchen complete, without a back-and-forth of questions in the chat.",
+    "solution": "I designed the phone screen first: a searchable menu split into categories, bottom sheets for size, extras and notes, and a sticky order bar with a live total. Checkout is three steps (order, details, review) and shows the exact WhatsApp message before it is sent, with delivery or pickup, cash or wallet payment and an optional location. The cart and past orders stay on the device, so reordering takes one tap.",
+    "metric1": {
+      "label": "MENU_ITEMS",
+      "value": "63"
+    },
+    "metric2": {
+      "label": "CHECKOUT_STEPS",
+      "value": "3"
+    },
+    "tech": [
+      {
+        "name": "React 19",
+        "type": "Vite_TypeScript"
+      },
+      {
+        "name": "Tailwind v4",
+        "type": "Framer_Motion"
+      },
+      {
+        "name": "Cloudflare",
+        "type": "Edge_Workers"
+      }
+    ],
+    "mermaid": "graph TD\n    Data[(Printed Menu + Facebook Media)] --> Build[React + Vite Static Build]\n    Build --> Edge[Cloudflare Worker: own subdomain]\n    Edge --> Menu[Menu, Offers, Reels]\n    Menu --> Sheet[Size + Extras + Notes]\n    Sheet --> Cart[(Cart + History on Device)]\n    Cart --> Review[Details + Review]\n    Review --> WA[WhatsApp with Kitchen-Ready Order]"
+  },
+  {
+    "id": "restaurant-xo-crepe",
+    "title": "XO Crepe: Bilingual Two-Branch Ordering Website",
+    "tag": "PROTOCOL_RESTAURANT_WEB",
+    "status": "LIVE_DEMO",
+    "icon": "fas fa-utensils",
+    "systemName": "XO_Crepe_Site",
+    "uptime": "Cloudflare_Edge",
+    "liveUrl": "https://xocrepe.devdeyaa.com",
+    "liveUrlLabel": "VIEW_LIVE_SITE",
+    "screenshot": "img/rest_xo_1.jpg",
+    "screenshots": [
+      "img/rest_xo_1.jpg",
+      "img/rest_xo_2.jpg",
+      "img/rest_xo_3.jpg",
+      "img/rest_xo_4.jpg",
+      "img/rest_xo_5.jpg",
+      "img/rest_xo_6.jpg",
+      "img/rest_xo_7.jpg",
+      "img/rest_xo_8.jpg",
+      "img/rest_xo_9.jpg",
+      "img/rest_xo_10.jpg"
+    ],
+    "features": [
+      "97 Menu Items, Arabic + English",
+      "2 Branches, 7 Delivery Zones",
+      "Delivery Fee Added to the Total",
+      "Mood-Based Picks + Printed Menu Viewer"
+    ],
+    "description": "A mobile-first ordering website for XO Crepe, with branches in Saft El-Laban and Faisal, Giza. It carries the full menu in Arabic and English, the running offers and real photos from the kitchen, and turns the cart into a WhatsApp order for the chosen branch.",
+    "challenge": "A long menu across crepes, Syrian wraps, shawarma, burgers and boxes is hard to read on a phone, and every delivery order needs the same facts: which branch, which area, what the delivery costs and where to take it.",
+    "solution": "I built the menu as searchable categories with size choices and add-ons on each card, plus quick picks for people who cannot decide. The order drawer asks for delivery or pickup, the branch and the area, adds that area's delivery fee to the total, and writes the whole order into a WhatsApp message. The original printed menu is one tap away for regulars.",
+    "metric1": {
+      "label": "MENU_ITEMS",
+      "value": "97"
+    },
+    "metric2": {
+      "label": "DELIVERY_ZONES",
+      "value": "7"
+    },
+    "tech": [
+      {
+        "name": "React 19",
+        "type": "Vite_TypeScript"
+      },
+      {
+        "name": "Tailwind v4",
+        "type": "Framer_Motion"
+      },
+      {
+        "name": "Cloudflare",
+        "type": "Edge_Workers"
+      }
+    ],
+    "mermaid": "graph TD\n    Data[(Printed Menu + Facebook Media)] --> Build[React + Vite Static Build]\n    Build --> Edge[Cloudflare Worker: own subdomain]\n    Edge --> Menu[Menu AR/EN + Offers + Gallery]\n    Menu --> Cart[(Cart on Device)]\n    Cart --> Zone[Branch + Delivery Zone Fee]\n    Zone --> WA[WhatsApp with Prefilled Order]"
+  },
+  {
     "id": "clinic-mas",
     "title": "MAS Clinic: Dental & Skin Aesthetics Website",
     "tag": "PROTOCOL_CLINIC_WEB",
